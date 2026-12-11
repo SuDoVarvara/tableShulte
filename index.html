@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#21152d">
+    <meta name="description" content="Магическая тренировка внимания по таблице Шульте.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Академия Шульте">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Академия нежити — испытание Шульте</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <article class="parchment-card">
+        <header class="hero">
+          <div class="hero-mark" aria-hidden="true">
+            <span>✦</span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">АКАДЕМИЯ НЕЖИТИ <span aria-hidden="true">✧</span></p>
+            <h1>Испытание Шульте</h1>
+            <p class="intro">Найди числа по порядку. Сохрани спокойствие и побей свой рекорд.</p>
+          </div>
+          <button id="install-button" class="install-button" type="button" hidden>
+            <span aria-hidden="true">✧</span>
+            <span>На экран</span>
+          </button>
+        </header>
+
+        <section class="controls-panel" aria-label="Настройки игры">
+          <label class="size-control" for="grid-size">
+            <span class="control-label">Размер рунной сетки</span>
+            <select id="grid-size" name="grid-size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5" selected>5 × 5</option>
+              <option value="6">6 × 6</option>
+              <option value="7">7 × 7</option>
+            </select>
+          </label>
+          <div class="control-actions">
+            <button id="records-button" class="action-button action-button--records" type="button">
+              Таблица результатов
+            </button>
+            <button id="restart-button" class="action-button action-button--restart" type="button" hidden>
+              Новая попытка
+            </button>
+          </div>
+        </section>
+
+        <section class="progress-plaque" aria-label="Прогресс">
+          <span class="progress-label">Следующее число</span>
+          <strong id="next-number" class="next-number" aria-live="polite">1</strong>
+          <span id="progress-count" class="progress-count">0 из 25</span>
+        </section>
+
+        <section class="board-frame" aria-label="Игровая таблица">
+          <div id="board" class="number-board" aria-label="Найдите числа по порядку"></div>
+        </section>
+
+        <footer class="timer-plaque">
+          <div class="timer-face">
+            <span class="timer-label">Время испытания</span>
+            <strong id="timer" class="timer-value" aria-live="off">00:00</strong>
+          </div>
+          <p id="game-message" class="game-message" role="status" aria-live="polite">
+            Найди число 1, чтобы начать.
+          </p>
+        </footer>
+
+        <p id="offline-note" class="offline-note" hidden>
+          Для установки и игры без интернета открой приложение по защищённой ссылке (HTTPS).
+        </p>
+        <p class="signature"><span aria-hidden="true">✦</span> Тренировка внимания <span aria-hidden="true">✦</span></p>
+      </article>
+    </main>
+
+    <dialog id="records-dialog" class="modal" aria-labelledby="records-title">
+      <div class="modal-paper">
+        <button class="modal-close" type="button" aria-label="Закрыть таблицу результатов" data-close-records>×</button>
+        <p class="eyebrow modal-eyebrow">ЛИЧНЫЕ ДОСТИЖЕНИЯ</p>
+        <h2 id="records-title">Таблица результатов</h2>
+        <p class="modal-description">Лучшие 10 попыток для каждого размера сетки сохраняются на этом устройстве.</p>
+        <div class="records-scroll">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th scope="col">Место</th>
+                <th scope="col">Сетка</th>
+                <th scope="col">Время</th>
+                <th scope="col">Дата</th>
+              </tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+        <p id="empty-records" class="empty-records" hidden>Рекордов пока нет. Пройди первую таблицу!</p>
+      </div>
+    </dialog>
+
+    <dialog id="install-dialog" class="modal" aria-labelledby="install-title">
+      <div class="modal-paper">
+        <button class="modal-close" type="button" aria-label="Закрыть инструкцию" data-close-install>×</button>
+        <p class="eyebrow modal-eyebrow">ЯРЛЫК НА ТЕЛЕФОНЕ</p>
+        <h2 id="install-title">Добавить на экран</h2>
+        <p><strong>iPhone:</strong> открой страницу в Safari, нажми «Поделиться», затем «На экран Домой».</p>
+        <p><strong>Android:</strong> открой меню браузера и выбери «Установить приложение» или «Добавить на главный экран».</p>
+      </div>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
