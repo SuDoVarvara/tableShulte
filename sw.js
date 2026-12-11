@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "schulte-academy-v1";
+const CACHE_NAME = "schulte-academy-v2";
 const APP_ASSETS = [
   "./",
   "./index.html",

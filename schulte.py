@@ -7,15 +7,15 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 
-BACKGROUND = "#21152d"
-PARCHMENT = "#f0d9b7"
-PARCHMENT_LIGHT = "#faebd3"
-INK = "#35233a"
-MUTED_INK = "#70586f"
+BACKGROUND = "#c18a51"
+PARCHMENT = "#efd2a5"
+PARCHMENT_LIGHT = "#fff0d4"
+INK = "#402b1d"
+MUTED_INK = "#755638"
 PURPLE = "#63358a"
 PURPLE_DARK = "#432455"
 LAVENDER = "#d9b8ef"
-GOLD = "#b77b35"
+GOLD = "#956039"
 
 
 class SchulteApp:
@@ -190,9 +190,9 @@ class SchulteApp:
 
     @staticmethod
     def create_action_button(parent, text, command, primary=False):
-        background = LAVENDER if primary else "#e4c9a5"
-        foreground = INK
-        active_background = "#c69de0" if primary else "#f7e5cb"
+        background = "#4b321f" if primary else "#684728"
+        foreground = "#fff0d4"
+        active_background = "#765332"
         return tk.Button(
             parent,
             text=text,
@@ -204,6 +204,8 @@ class SchulteApp:
             activeforeground=foreground,
             relief="flat",
             borderwidth=0,
+            highlightthickness=1,
+            highlightbackground="#98633b",
             padx=10,
             pady=7,
             cursor="hand2",
